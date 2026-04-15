@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Perasaan Khusus</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff6b81">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('sw.js').then(function(registration) {
+            console.log('ServiceWorker registration successful');
+          }, function(err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+        });
+      }
+    </script>
+</head>
+<body>
+    <div id="app" class="container">
+        <!-- Halaman Awal -->
+        <div id="home-page" class="page active fade-in">
+            <h1 class="title glow">💌 Halaman Ujian Khusus 💌</h1>
+            <p class="subtitle">Pilih ujian yang mau kamu coba hari ini!</p>
+            <div class="button-group">
+                <button class="btn btn-primary bounce" onclick="startSalting()">Mulai Test Salting</button>
+                <button class="btn btn-secondary bounce" onclick="startPacaran()">Test Mau Gak Jadi Pacarku</button>
+            </div>
+        </div>
+
+        <!-- Halaman Test Salting -->
+        <div id="salting-page" class="page">
+            <h2 id="salting-question" class="question-text"></h2>
+            <div class="salting-options button-group">
+                <button class="btn btn-primary" onclick="nextSalting()">Lanjut 👉</button>
+            </div>
+            <div class="progress-container">
+                <div id="salting-progress" class="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Halaman Test Pacaran -->
+        <div id="pacaran-page" class="page">
+            <h2 id="pacaran-question" class="question-text"></h2>
+            <div id="pacaran-options" class="pacaran-options button-group">
+                <!-- Option buttons generated here -->
+            </div>
+            <div class="progress-container">
+                <div id="pacaran-progress" class="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Halaman Hasil Akhir -->
+        <div id="result-page" class="page">
+            <h1 id="result-title" class="title glow"></h1>
+            <p id="result-desc" class="subtitle"></p>
+            <button class="btn btn-primary bounce" onclick="goHome()">🏠 Kembali ke Awal</button>
+        </div>
+    </div>
+
+    <!-- Container untuk emoji beterbangan -->
+    <div id="emoji-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
